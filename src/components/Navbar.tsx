@@ -204,7 +204,7 @@ export function Navbar() {
         className={`lg:hidden overflow-hidden transition-all duration-300 ease-out ${menuOpen ? "max-h-[560px] opacity-100" : "max-h-0 opacity-0 pointer-events-none"
           }`}
       >
-        <div className="px-4 pt-2 pb-6 space-y-1 border-t border-slate-200 dark:border-white/[0.08] bg-white/95 dark:bg-[#080b12]/98 backdrop-blur-xl">
+        <div className="px-4 pt-2 pb-6 space-y-1 border-t border-slate-200 dark:border-white/[0.08] bg-white/95 dark:bg-[#080b12]/95 backdrop-blur-xl">
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
