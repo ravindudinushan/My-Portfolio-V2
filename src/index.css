@@ -1,13 +1,217 @@
-@import '@fortawesome/fontawesome-free/css/all.min.css';
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-::-webkit-scrollbar {
+@layer base {
+  :root {
+    color-scheme: light;
+    --grad-1: #047857;
+    --grad-2: #059669;
+    --grad-3: #0284c7;
+    --card-bg: #ffffff;
+    --card-bg-end: #fcfdff;
+    --card-border: rgba(15, 23, 42, 0.09);
+    --card-border-hover: rgba(5, 150, 105, 0.45);
+    --card-highlight: rgba(255, 255, 255, 0.95);
+    --glass: rgba(248, 250, 252, 0.86);
+    --dot-color: rgba(15, 23, 42, 0.08);
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 26px -14px rgba(15, 23, 42, 0.12);
+    --shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.05), 0 22px 44px -18px rgba(5, 150, 105, 0.22);
+    --shadow-elevated: 0 28px 64px -24px rgba(15, 23, 42, 0.24);
+  }
+
+  .dark {
+    color-scheme: dark;
+    --grad-1: #a7f3d0;
+    --grad-2: #34d399;
+    --grad-3: #38bdf8;
+    --card-bg: #0c111b;
+    --card-bg-end: #080c14;
+    --card-border: rgba(255, 255, 255, 0.08);
+    --card-border-hover: rgba(52, 211, 153, 0.42);
+    --card-highlight: rgba(255, 255, 255, 0.06);
+    --glass: rgba(5, 7, 11, 0.82);
+    --dot-color: rgba(255, 255, 255, 0.08);
+    --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.03), 0 14px 36px -14px rgba(0, 0, 0, 0.72);
+    --shadow-hover: 0 0 0 1px rgba(52, 211, 153, 0.16), 0 24px 52px -16px rgba(0, 0, 0, 0.85), 0 0 36px -14px rgba(16, 185, 129, 0.25);
+    --shadow-elevated: 0 30px 72px -18px rgba(0, 0, 0, 0.88);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 74px;
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  html.dark {
+    background-color: #05070b;
+    color: #f8fafc;
+  }
+
+  body {
+    overflow-x: hidden;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.028em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #10b981;
+    outline-offset: 2px;
+  }
+
+  /* Clean browser autofill styling */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill {
+    -webkit-text-fill-color: #0f172a;
+    -webkit-box-shadow: 0 0 0px 1000px #f8fafc inset;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  .dark input:-webkit-autofill,
+  .dark input:-webkit-autofill:hover,
+  .dark input:-webkit-autofill:focus,
+  .dark textarea:-webkit-autofill {
+    -webkit-text-fill-color: #f1f5f9;
+    -webkit-box-shadow: 0 0 0px 1000px #070b12 inset;
+  }
+
+  ::-webkit-scrollbar {
     width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f8fafc;
+  }
+
+  .dark ::-webkit-scrollbar-track {
+    background: #05070b;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #10b981;
+  }
 }
 
-::-webkit-scrollbar-thumb {
-    background-color: #00ff99;
+/* Pure CSS infinite tech marquee (works regardless of Tailwind config cache) */
+@keyframes tech-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.tech-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: tech-marquee-scroll 34s linear infinite;
+}
+
+.pause-marquee:hover .tech-marquee-track {
+  animation-play-state: paused;
+}
+
+@layer utilities {
+  .bg-dot-pattern {
+    background-size: 28px 28px;
+    background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  }
+
+  .mask-fade-y {
+    -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 30%, #000 30%, transparent 100%);
+    mask-image: radial-gradient(ellipse 85% 65% at 50% 30%, #000 30%, transparent 100%);
+  }
+
+  .glass-panel {
+    background: var(--glass);
+    backdrop-filter: blur(20px) saturate(1.5);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  }
+
+  .text-gradient-emerald {
+    background: linear-gradient(125deg, var(--grad-1) 0%, var(--grad-2) 50%, var(--grad-3) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card-surface {
+    background: linear-gradient(180deg, var(--card-bg) 0%, var(--card-bg-end) 100%);
+    border: 1px solid var(--card-border);
+    box-shadow: inset 0 1px 0 0 var(--card-highlight), var(--shadow-card);
+  }
+
+  .card-surface-hover {
+    transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  }
+
+  .card-surface-hover:hover {
+    border-color: var(--card-border-hover);
+    transform: translateY(-2px);
+    box-shadow: inset 0 1px 0 0 var(--card-highlight), var(--shadow-hover);
+  }
+
+  .section-band {
+    background: #f1f5f9;
+  }
+
+  .dark .section-band {
+    background: linear-gradient(180deg, #080b12 0%, #05070b 100%);
+  }
+}
+
+/* Smooth scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Circular theme-switch reveal */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .card-surface-hover:hover {
+    transform: none;
+  }
 }

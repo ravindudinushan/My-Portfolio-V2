@@ -1,16 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-  <link rel="icon" href="src/assets/images/logo1.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ravindu Dinushan — Software Engineer & Full-Stack Developer specializing in enterprise .NET & Node.js architectures, FinTech integrations, React, Flutter, and AI-enabled applications." />
+  <meta name="theme-color" content="#07090f" />
+  <meta property="og:title" content="Ravindu Dinushan | Software Engineer & Full-Stack Developer" />
+  <meta property="og:description" content="Enterprise full-stack systems, banking integrations, AI/ML applications, and mobile apps." />
+  <meta property="og:type" content="website" />
+
+  <!-- Apply saved theme before first paint (default: dark) to avoid a flash -->
+  <script>
+    (function () {
+      var isDark = true;
+      try { isDark = localStorage.getItem('rd-portfolio-theme') !== 'light'; } catch (e) {}
+      var root = document.documentElement;
+      root.classList.toggle('dark', isDark);
+      root.style.colorScheme = isDark ? 'dark' : 'light';
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', isDark ? '#07090f' : '#f6f7f9');
+    })();
+  </script>
+
+  <link rel="icon" type="image/png" href="src/assets/images/logo1.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <title>Ravindu Dinushan | Software Engineer</title>
 </head>
 
-<body>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#05070b] dark:text-slate-50 antialiased selection:bg-emerald-400/30">
   <div id="root"></div>
-
   <script type="module" src="src/index.tsx"></script>
 </body>
 

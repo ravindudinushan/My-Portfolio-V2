@@ -1,21 +1,19 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ["./src/**/*.{html,js,jsx,ts,tsx}"],
+  darkMode: 'class',
+  content: ["./index.html", "./src/**/*.{html,js,jsx,ts,tsx}"],
   theme: {
     extend: {
-      backgroundColor: {
-        'bg': '#1c1c22',
-        'primary': '#00ff99',
+      fontFamily: {
+        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
-      textColor: {
-        'bg': '#1c1c22',
-        'primary': '#00ff99',
-      },
-      borderColor: {
-        'bg': '#1c1c22',
-        'primary': '#00ff99',
+      boxShadow: {
+        'glow-sm': '0 0 24px -6px rgba(16, 185, 129, 0.34)',
+        'glow-md': '0 0 42px -10px rgba(16, 185, 129, 0.44)',
       },
     },
   },
   plugins: [],
-}
+};

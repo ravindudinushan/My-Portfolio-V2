@@ -1,18 +1,18 @@
 {
-  "homepage": "https://ravindudinushan.github.oi/My-Portfolio-V2",
+  "homepage": "https://ravindudinushan.github.io/My-Portfolio-V2",
   "name": "my-portfolio-v2",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "author": "Ravindu Dinushan",
   "license": "GNU",
   "private": true,
   "type": "module",
-  "description": "Discover My Personal Portfolio Using React",
+  "description": "Ravindu Dinushan — Software Engineer & Full-Stack Developer Portfolio",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build"
+    "deploy": "gh-pages -d dist"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^6.6.0",
