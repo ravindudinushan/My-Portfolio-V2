@@ -27,7 +27,7 @@ export const profile = {
   ],
   highlights: [
     { value: "2+", label: "Years Experience", detail: "Enterprise & FinTech" },
-    { value: "50+", label: "Projects Delivered", detail: "Web, Mobile, API & AI" },
+    { value: "60+", label: "Projects Delivered", detail: "Web, Mobile, API & AI" },
     { value: "2:1", label: "BSc (Hons) Computing", detail: "Wrexham University" },
     { value: "20+", label: "Certifications", detail: "Google, Meta, IBM, UoM" },
   ],
